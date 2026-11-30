@@ -67,6 +67,9 @@ h1{margin:0;font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.05;lett
 .srow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
 .srow>span{display:flex;flex-direction:column;gap:2px}
 .srow small{color:var(--mute);font-weight:400;font-size:13px;line-height:1.35}
+.grow{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.grow b{font-size:17px}
+.gctl{display:flex;flex-wrap:wrap;gap:8px}
 .srow input[type=range]{width:min(200px,45%)}
 .srow select{min-height:44px;width:min(240px,55%);border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:#fff;color:var(--ink)}
 .setp .tname{flex:none;width:min(240px,55%);min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;font-weight:600;padding:0 12px}
@@ -237,6 +240,23 @@ button.floe:hover{background:#f6fcff}
 .chip.bad{background:var(--red);color:#fff}
 .prog .empty{align-self:center;color:var(--mute)}
 .msg{margin:0;font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:clamp(20px,2vw,28px);min-height:1.3em}
+/* victory */
+#ov.grand{padding:0;overflow:hidden;background:var(--lime);color:var(--ink)}
+#ov.grand.g1{background:var(--blue);color:#fff}
+.rays{position:absolute;left:50%;top:40%;width:240vmax;height:240vmax;border-radius:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgb(255 255 255/.22) 0 9deg,transparent 9deg 18deg);animation:rays 40s linear infinite}
+@keyframes rays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#confetti{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.wcont{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px);padding:24px;text-align:center}
+.trophy{width:clamp(120px,24vh,230px);height:auto;animation:trophy .9s cubic-bezier(.3,1.6,.5,1) both,float 3s 1s ease-in-out infinite}
+@keyframes trophy{from{transform:scale(0) rotate(-25deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.wlbl{font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:clamp(26px,4vw,52px);animation:wpop .5s .35s both}
+.wname{font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:clamp(64px,13vw,190px);line-height:.95;letter-spacing:-.03em;max-width:100%;overflow-wrap:anywhere;animation:wpop .6s .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes wpop{from{transform:scale(.3);opacity:0}}
+.wbtns{justify-content:center;margin-top:clamp(8px,3vh,28px);animation:wpop .4s 1s both}
+.wb1{background:#0e100d;color:#fff;min-height:60px;font-size:20px;padding:0 30px}
+.wb2{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;min-height:60px;font-size:20px;padding:0 30px}
+#ov.g1 .wb1{background:#fff;color:#0e100d}
 /* overlay */
 #ov{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;gap:18px;padding:clamp(18px,4vw,56px);background:#fff}
 #ov.on{display:flex}
@@ -263,7 +283,6 @@ button.floe:hover{background:#f6fcff}
     <a href="#robot" data-v="robot" data-t="g_rob" id="navRob">Робот</a>
   </nav>
   <div class="seg" id="subj"></div>
-  <div class="seg" id="lang"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
   <button class="ib" id="setBtn" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="ib" id="fs" aria-label="Fullscreen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
 </header>
@@ -272,18 +291,18 @@ button.floe:hover{background:#f6fcff}
 <section class="view" id="v-home">
   <div class="bar"><div><h1 data-t="home_title"></h1><p class="sub" data-t="home_sub"></p></div><div class="seg big" id="subj2"></div></div>
   <div class="tiles">
-    <a class="tile t-bal" href="#balloon"><svg viewBox="0 0 240 140" id="tileBal" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_bal"></h2><p data-t="g_bal_d"></p></a>
-    <a class="tile t-fish" href="#fish"><svg viewBox="0 0 240 140" id="tileFish" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_fish"></h2><p data-t="g_fish_d"></p></a>
-    <a class="tile t-snow" href="#snow"><svg viewBox="0 0 240 140" id="tileSnow" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_snow"></h2><p data-t="g_snow_d"></p></a>
-    <a class="tile t-peng" href="#penguin"><svg viewBox="0 0 240 140" id="tilePeng" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_peng"></h2><p data-t="g_peng_d"></p></a>
-    <a class="tile t-rob" id="tileRobLink" href="#robot"><svg viewBox="0 0 240 140" id="tileRob" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_rob"></h2><p data-t="g_rob_d"></p></a>
+    <a class="tile t-bal" href="#balloon"><svg viewBox="0 0 240 140" id="tileBal" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_bal"></h2></a>
+    <a class="tile t-fish" href="#fish"><svg viewBox="0 0 240 140" id="tileFish" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_fish"></h2></a>
+    <a class="tile t-snow" href="#snow"><svg viewBox="0 0 240 140" id="tileSnow" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_snow"></h2></a>
+    <a class="tile t-peng" href="#penguin"><svg viewBox="0 0 240 140" id="tilePeng" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_peng"></h2></a>
+    <a class="tile t-rob" id="tileRobLink" href="#robot"><svg viewBox="0 0 240 140" id="tileRob" preserveAspectRatio="xMidYMid meet"></svg><h2 data-t="g_rob"></h2></a>
   </div>
 </section>
 
 <section class="view" id="v-balloon">
   <div class="bar">
     <h1 data-t="g_bal">Әуе шары</h1>
-    <div class="ctl"><div class="seg lvl" data-g="bal"><button data-n="1" data-t="lv1"></button><button data-n="2" data-t="lv2"></button><button data-n="3" data-t="lv3"></button></div><div class="seg goal" data-g="bal"></div><button class="btn" id="balNew" data-t="new_game">Жаңа ойын</button></div>
+    <div class="ctl"><button class="btn" id="balNew" data-t="new_game">Жаңа ойын</button></div>
   </div>
   <div class="trio">
     <div class="team a" id="btA"><div class="thead"><input class="tname" data-i="0" aria-label="Team 1"><span class="score num" id="bsA">0</span></div><div class="tq" id="bqA"></div><div class="opts" id="boA"></div></div>
@@ -299,13 +318,12 @@ button.floe:hover{background:#f6fcff}
     </div>
     <div class="team b" id="btB"><div class="thead"><input class="tname" data-i="1" aria-label="Team 2"><span class="score num" id="bsB">0</span></div><div class="tq" id="bqB"></div><div class="opts" id="boB"></div></div>
   </div>
-  <p class="hint" data-t="keys"></p>
 </section>
 
 <section class="view" id="v-fish">
   <div class="bar">
-    <div><h1 data-t="g_fish">Балық аулау</h1><p class="sub" data-t="f_goal"></p></div>
-    <div class="ctl"><div class="seg lvl" data-g="fish"><button data-n="1" data-t="lv1"></button><button data-n="2" data-t="lv2"></button><button data-n="3" data-t="lv3"></button></div><div class="seg goal" data-g="fish"></div><button class="btn" id="fg-new" data-t="new_game">Жаңа ойын</button></div>
+    <div><h1 data-t="g_fish">Балық аулау</h1></div>
+    <div class="ctl"><button class="btn" id="fg-new" data-t="new_game">Жаңа ойын</button></div>
   </div>
   <div class="fg-bar">
     <div class="fg-team fg-k0" id="fg-t0"><div class="thead"><input class="tname" data-i="0" aria-label="Team 1"><b class="score num" id="fg-s0">0</b></div><div class="fg-catch" id="fg-c0"></div><div class="tq" id="fg-q0"></div></div>
@@ -324,27 +342,25 @@ button.floe:hover{background:#f6fcff}
 
 <section class="view" id="v-snow">
   <div class="bar">
-    <div><h1 data-t="g_snow">Қартопы</h1><p class="sub" data-t="s_goal"></p></div>
-    <div class="ctl"><div class="seg lvl" data-g="snow"><button data-n="1" data-t="lv1"></button><button data-n="2" data-t="lv2"></button><button data-n="3" data-t="lv3"></button></div><div class="seg goal" data-g="snow"></div><button class="btn" id="snNew" data-t="new_game">Жаңа ойын</button></div>
+    <div><h1 data-t="g_snow">Қартопы</h1></div>
+    <div class="ctl"><button class="btn" id="snNew" data-t="new_game">Жаңа ойын</button></div>
   </div>
   <div class="duo2">
     <div class="scene snow" id="snowSc"><svg class="sc" id="snowSvg" viewBox="40 88 520 292" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
     <div class="team a" id="stA"><div class="thead"><input class="tname" data-i="0" aria-label="Team 1"><span class="score num" id="ssA">0</span></div><div class="tq" id="sqA"></div><div class="opts" id="soA"></div></div>
     <div class="team b" id="stB"><div class="thead"><input class="tname" data-i="1" aria-label="Team 2"><span class="score num" id="ssB">0</span></div><div class="tq" id="sqB"></div><div class="opts" id="soB"></div></div>
   </div>
-  <p class="hint" data-t="keys"></p>
 </section>
 
 <section class="view" id="v-penguin">
   <div class="bar">
-    <div><h1 data-t="g_peng">Пингвин</h1><p class="sub" data-t="p_goal"></p></div>
-    <div class="ctl"><div class="seg lvl" data-g="peng"><button data-n="1" data-t="lv1"></button><button data-n="2" data-t="lv2"></button><button data-n="3" data-t="lv3"></button></div><div class="seg goal" data-g="peng"></div><button class="btn" id="pgNew" data-t="new_game">Жаңа ойын</button></div>
+    <div><h1 data-t="g_peng">Пингвин</h1></div>
+    <div class="ctl"><button class="btn" id="pgNew" data-t="new_game">Жаңа ойын</button></div>
   </div>
   <div class="pg-grid">
     <div class="pg-col"><div class="team a" id="ptA"><div class="thead"><input class="tname" data-i="0" aria-label="Team 1"><span class="score num" id="psA">0</span></div><div class="tq" id="pqA"></div></div><div class="lane" id="lane0"><div class="shelf" id="shelf0"></div><div class="shore"></div><div class="floes" id="floes0"></div><div class="peng" id="peng0"></div></div></div>
     <div class="pg-col"><div class="team b" id="ptB"><div class="thead"><input class="tname" data-i="1" aria-label="Team 2"><span class="score num" id="psB">0</span></div><div class="tq" id="pqB"></div></div><div class="lane" id="lane1"><div class="shelf" id="shelf1"></div><div class="shore"></div><div class="floes" id="floes1"></div><div class="peng" id="peng1"></div></div></div>
   </div>
-  <p class="hint" data-t="keys"></p>
 </section>
 <section class="view" id="v-robot">
   <div class="bar">
@@ -367,13 +383,20 @@ button.floe:hover{background:#f6fcff}
 <div id="setp" class="setp" role="dialog" aria-modal="true" hidden>
   <div class="sbox">
     <div class="shead"><h2 data-t="settings">Баптаулар</h2><button class="ib" id="setClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
-    <div class="seg stabs" id="stabs"><button data-tab="gen" class="on" data-t="set_gen"></button><button data-tab="snd" data-t="set_snd"></button></div>
+    <div class="seg stabs" id="stabs"><button data-tab="gen" class="on" data-t="set_gen"></button><button data-tab="game" data-t="set_game"></button><button data-tab="snd" data-t="set_snd"></button></div>
     <div class="spane" id="pane-gen">
+      <div class="srow"><span><b data-t="set_lang"></b></span><div class="seg" id="lang"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div></div>
       <label class="srow"><span data-t="set_t1"></span><input class="tname sinp" id="sn0" data-i="0"></label>
       <label class="srow"><span data-t="set_t2"></span><input class="tname sinp" id="sn1" data-i="1"></label>
       <div class="srow"><span><b data-t="set_pen"></b><small data-t="set_pen_d"></small></span><button class="sw" data-k="penalty" aria-label="penalty"></button></div>
       <div class="srow"><span><b data-t="set_keys"></b><small data-t="set_keys_d"></small></span><button class="sw" data-k="keys" aria-label="keys"></button></div>
       <div class="srow"><span><b data-t="set_reset"></b></span><button class="btn ghost" id="resetAll" data-t="reset_all"></button></div>
+    </div>
+    <div class="spane" id="pane-game" hidden>
+      <div class="grow"><b data-t="g_bal"></b><div class="gctl"><div class="seg lvl" data-g="bal"><button data-n="1" data-t="lv1"></button><button data-n="2" data-t="lv2"></button><button data-n="3" data-t="lv3"></button></div><div class="seg goal" data-g="bal"></div></div></div>
+      <div class="grow"><b data-t="g_fish"></b><div class="gctl"><div class="seg lvl" data-g="fish"><button data-n="1" data-t="lv1"></button><button data-n="2" data-t="lv2"></button><button data-n="3" data-t="lv3"></button></div><div class="seg goal" data-g="fish"></div></div></div>
+      <div class="grow"><b data-t="g_snow"></b><div class="gctl"><div class="seg lvl" data-g="snow"><button data-n="1" data-t="lv1"></button><button data-n="2" data-t="lv2"></button><button data-n="3" data-t="lv3"></button></div><div class="seg goal" data-g="snow"></div></div></div>
+      <div class="grow"><b data-t="g_peng"></b><div class="gctl"><div class="seg lvl" data-g="peng"><button data-n="1" data-t="lv1"></button><button data-n="2" data-t="lv2"></button><button data-n="3" data-t="lv3"></button></div><div class="seg goal" data-g="peng"></div></div></div>
     </div>
     <div class="spane" id="pane-snd" hidden>
       <div class="srow"><span><b data-t="set_sound"></b></span><button class="sw" data-k="sound" aria-label="sound"></button></div>
@@ -411,9 +434,9 @@ Object.assign(T.kk,{home_title:'МИФ апталығы ойындары',goal_l
 Object.assign(T.ru,{home_title:'Игры недели МИФ',goal_lbl:'До победы',s_math:'Математика',s_phys:'Физика',s_info:'Информатика',ss_math:'Мат',ss_phys:'Физ',ss_info:'Инф'});
 Object.assign(T.en,{home_title:'MIF week games',goal_lbl:'To win',s_math:'Mathematics',s_phys:'Physics',s_info:'Informatics',ss_math:'Math',ss_phys:'Phys',ss_info:'CS'});
 for(const l of ['kk','ru','en'])Object.assign(T[l],SUBJ_T.info[l]);
-Object.assign(T.kk,{settings:'Баптаулар',set_gen:'Жалпы',set_snd:'Дыбыс және дауыс',set_t1:'1-топтың аты',set_t2:'2-топтың аты',set_pen:'Қате жауапқа айыппұл',set_pen_d:'Әуе шары мен пингвин бір қадам төмен түседі',set_keys:'Перне белгілері',set_keys_d:'Жауаптарда 1–4 және 7–0 белгілерін көрсету',set_reset:'Барлық ұпайды нөлдеу',reset_all:'Нөлдеу',set_sound:'Дыбыс эффектілері',set_vol:'Дыбыс деңгейі',set_voice:'Сұрақты дауыстап оқу',set_voice_d:'Сұрақ карточкасында динамик батырмасы шығады',set_auto:'Жаңа сұрақты өзі оқысын',set_auto_d:'Екі топтың сұрағы кезекпен оқылады',set_ann:'Жеңімпазды дауыспен жариялау',set_vsel:'Дауыс',set_rate:'Оқу жылдамдығы',set_test:'Тыңдап көру',v_none:'Бұл браузерде дауыс табылмады',v_kk:'Қазақ дауысы болмаса, орыс дауысы қолданылады',v_auto:'Автоматты',say_q:'неше',sample_say:'Сәлем! Бұл МИФ апталығы.',w_minus:'минус',w_plus:'қосу',w_times:'көбейту',w_div:'бөлу',w_eq:'тең',w_sq:'квадрат',w_pct:'пайыз'});
-Object.assign(T.ru,{settings:'Настройки',set_gen:'Общие',set_snd:'Звук и голос',set_t1:'Название 1-й команды',set_t2:'Название 2-й команды',set_pen:'Штраф за ошибку',set_pen_d:'Шар и пингвин опускаются на шаг',set_keys:'Подсказки клавиш',set_keys_d:'Показывать 1–4 и 7–0 на ответах',set_reset:'Обнулить все очки',reset_all:'Обнулить',set_sound:'Звуковые эффекты',set_vol:'Громкость',set_voice:'Читать вопрос вслух',set_voice_d:'На карточке вопроса появится кнопка динамика',set_auto:'Читать новый вопрос сам',set_auto_d:'Вопросы команд читаются по очереди',set_ann:'Объявлять победителя голосом',set_vsel:'Голос',set_rate:'Скорость речи',set_test:'Прослушать',v_none:'В этом браузере голоса не найдены',v_kk:'Если нет казахского голоса, используется русский',v_auto:'Автоматически',say_q:'сколько',sample_say:'Привет! Это неделя МИФ.',w_minus:'минус',w_plus:'плюс',w_times:'умножить на',w_div:'разделить на',w_eq:'равно',w_sq:'в квадрате',w_pct:'процентов'});
-Object.assign(T.en,{settings:'Settings',set_gen:'General',set_snd:'Sound and voice',set_t1:'Team 1 name',set_t2:'Team 2 name',set_pen:'Penalty for wrong answers',set_pen_d:'Balloon and penguin drop one step',set_keys:'Key hints',set_keys_d:'Show 1–4 and 7–0 on answers',set_reset:'Reset all scores',reset_all:'Reset',set_sound:'Sound effects',set_vol:'Volume',set_voice:'Read questions aloud',set_voice_d:'A speaker button appears on the question card',set_auto:'Read new questions automatically',set_auto_d:'Both teams’ questions are read in turn',set_ann:'Announce the winner by voice',set_vsel:'Voice',set_rate:'Speech rate',set_test:'Test voice',v_none:'No voices found in this browser',v_kk:'Kazakh text uses a Russian voice if no Kazakh one exists',v_auto:'Automatic',say_q:'what',sample_say:'Hello! This is MIF week.',w_minus:'minus',w_plus:'plus',w_times:'times',w_div:'divided by',w_eq:'equals',w_sq:'squared',w_pct:'percent'});
+Object.assign(T.kk,{set_lang:'Тіл',set_game:'Ойындар',w_lbl:'Жеңіс!',settings:'Баптаулар',set_gen:'Жалпы',set_snd:'Дыбыс және дауыс',set_t1:'1-топтың аты',set_t2:'2-топтың аты',set_pen:'Қате жауапқа айыппұл',set_pen_d:'Әуе шары мен пингвин бір қадам төмен түседі',set_keys:'Перне белгілері',set_keys_d:'Жауаптарда 1–4 және 7–0 белгілерін көрсету',set_reset:'Барлық ұпайды нөлдеу',reset_all:'Нөлдеу',set_sound:'Дыбыс эффектілері',set_vol:'Дыбыс деңгейі',set_voice:'Сұрақты дауыстап оқу',set_voice_d:'Сұрақ карточкасында динамик батырмасы шығады',set_auto:'Жаңа сұрақты өзі оқысын',set_auto_d:'Екі топтың сұрағы кезекпен оқылады',set_ann:'Жеңімпазды дауыспен жариялау',set_vsel:'Дауыс',set_rate:'Оқу жылдамдығы',set_test:'Тыңдап көру',v_none:'Бұл браузерде дауыс табылмады',v_kk:'Қазақ дауысы болмаса, орыс дауысы қолданылады',v_auto:'Автоматты',say_q:'неше',sample_say:'Сәлем! Бұл МИФ апталығы.',w_minus:'минус',w_plus:'қосу',w_times:'көбейту',w_div:'бөлу',w_eq:'тең',w_sq:'квадрат',w_pct:'пайыз'});
+Object.assign(T.ru,{set_lang:'Язык',set_game:'Игры',w_lbl:'Победа!',settings:'Настройки',set_gen:'Общие',set_snd:'Звук и голос',set_t1:'Название 1-й команды',set_t2:'Название 2-й команды',set_pen:'Штраф за ошибку',set_pen_d:'Шар и пингвин опускаются на шаг',set_keys:'Подсказки клавиш',set_keys_d:'Показывать 1–4 и 7–0 на ответах',set_reset:'Обнулить все очки',reset_all:'Обнулить',set_sound:'Звуковые эффекты',set_vol:'Громкость',set_voice:'Читать вопрос вслух',set_voice_d:'На карточке вопроса появится кнопка динамика',set_auto:'Читать новый вопрос сам',set_auto_d:'Вопросы команд читаются по очереди',set_ann:'Объявлять победителя голосом',set_vsel:'Голос',set_rate:'Скорость речи',set_test:'Прослушать',v_none:'В этом браузере голоса не найдены',v_kk:'Если нет казахского голоса, используется русский',v_auto:'Автоматически',say_q:'сколько',sample_say:'Привет! Это неделя МИФ.',w_minus:'минус',w_plus:'плюс',w_times:'умножить на',w_div:'разделить на',w_eq:'равно',w_sq:'в квадрате',w_pct:'процентов'});
+Object.assign(T.en,{set_lang:'Language',set_game:'Games',w_lbl:'Victory!',settings:'Settings',set_gen:'General',set_snd:'Sound and voice',set_t1:'Team 1 name',set_t2:'Team 2 name',set_pen:'Penalty for wrong answers',set_pen_d:'Balloon and penguin drop one step',set_keys:'Key hints',set_keys_d:'Show 1–4 and 7–0 on answers',set_reset:'Reset all scores',reset_all:'Reset',set_sound:'Sound effects',set_vol:'Volume',set_voice:'Read questions aloud',set_voice_d:'A speaker button appears on the question card',set_auto:'Read new questions automatically',set_auto_d:'Both teams’ questions are read in turn',set_ann:'Announce the winner by voice',set_vsel:'Voice',set_rate:'Speech rate',set_test:'Test voice',v_none:'No voices found in this browser',v_kk:'Kazakh text uses a Russian voice if no Kazakh one exists',v_auto:'Automatic',say_q:'what',sample_say:'Hello! This is MIF week.',w_minus:'minus',w_plus:'plus',w_times:'times',w_div:'divided by',w_eq:'equals',w_sq:'squared',w_pct:'percent'});
 const GOALS={bal:[5,8,10,15],fish:[5,7,10,15],snow:[4,6,8,10],peng:[4,6,8,10]};
 const SUBJS=['math','phys','info'];
 
@@ -594,8 +617,39 @@ function i18n(){
 }
 function syncNames(){document.querySelectorAll('.tname').forEach(inp=>{const i=+inp.dataset.i;inp.placeholder=t('team').replace('{n}',i+1);if(document.activeElement!==inp)inp.value=S.names[i]||''})}
 const ov=$('ov');
-function closeOv(){ov.classList.remove('on');ov.innerHTML=''}
-function winOv(text,again){
+function closeOv(){ov.classList.remove('on');ov.className='';ov.innerHTML='';try{if(hasTTS)speechSynthesis.cancel()}catch(e){}}
+function winOv(side,again){
+  const nm=typeof side==='number'?tn(side):String(side),k=typeof side==='number'?side:0;
+  ov.className='grand g'+k;
+  ov.innerHTML=`<div class="rays"></div><canvas id="confetti"></canvas><div class="wcont"><svg class="trophy" viewBox="0 0 120 130" aria-hidden="true"><path d="M30 14H8v14c0 18 12 28 26 30" fill="none" stroke="#e0a100" stroke-width="8" stroke-linecap="round"/><path d="M90 14h22v14c0 18-12 28-26 30" fill="none" stroke="#e0a100" stroke-width="8" stroke-linecap="round"/><path d="M28 6h64v32c0 22-14 38-32 38S28 60 28 38Z" fill="#ffc531"/><path d="M76 6h16v32c0 22-14 38-32 38 10-6 16-20 16-38Z" fill="#e0a100"/><rect x="52" y="74" width="16" height="20" fill="#e0a100"/><path d="M36 94h48l6 18H30Z" fill="#ffc531"/><rect x="24" y="110" width="72" height="14" rx="4" fill="#0e100d"/><path d="M60 22l5 10 11 1.6-8 7.8 2 11L60 47l-10 5.4 2-11-8-7.8 11-1.6z" fill="#fff" opacity=".9"/></svg><div class="wlbl">${esc(t('w_lbl'))}</div><div class="wname">${esc(nm)}</div><div class="ctl wbtns"><button class="btn wb1" data-act="again">${esc(t('again'))}</button><button class="btn wb2" data-act="close">${esc(t('close'))}</button></div></div>`;
+  ov.classList.add('on');
+  ov.onclick=e=>{const a=e.target.closest('[data-act]');if(!a)return;closeOv();if(a.dataset.act==='again')again()};
+  [523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.14,i*.16));tone(1047,.9,'triangle',.16,.5);tone(1319,.9,'triangle',.1,.5);tone(784,.9,'sine',.08,.5);
+  if(S.set.announce)setTimeout(()=>speakText(nm+'! '+t('w_lbl'),true),900);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti($('confetti'));
+  setTimeout(()=>{const b=ov.querySelector('.wb1');if(b)b.focus()},300);
+}
+function confetti(cv){
+  const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const c=cv.getContext('2d');c.scale(dpr,dpr);
+  const cols=['#c4f135','#3d5afe','#ff7a1a','#ff5d73','#ffd23f','#ffffff','#2ec4b6'];
+  const P=[];const add=(x,y,vx,vy)=>P.push({x,y,vx,vy,w:7+Math.random()*7,h:10+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*10,c:cols[Math.floor(Math.random()*cols.length)]});
+  for(let i=0;i<110;i++){add(0,H,180+Math.random()*420,-(520+Math.random()*520));add(W,H,-(180+Math.random()*420),-(520+Math.random()*520))}
+  for(let i=0;i<120;i++)add(Math.random()*W,-Math.random()*H*.8,(Math.random()-.5)*80,90+Math.random()*140);
+  let last=performance.now(),t0=last,second=false;
+  const step=now=>{
+    if(!ov.classList.contains('on')||!document.body.contains(cv))return;
+    const dt=Math.min(.033,(now-last)/1000);last=now;
+    if(!second&&now-t0>1800){second=true;for(let i=0;i<70;i++){add(W*.5,H,(Math.random()-.5)*700,-(600+Math.random()*450))}}
+    c.clearRect(0,0,W,H);
+    for(const p of P){p.vy+=420*dt;p.vx*=.99;p.vy=Math.min(p.vy,260);p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+      if(p.y>H+30&&now-t0<6000&&p.vy>0){p.y=-20;p.x=Math.random()*W;p.vy=90+Math.random()*120;p.vx=(Math.random()-.5)*60}
+      c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,Math.abs(Math.cos(p.r*1.3))*p.h+2);c.restore()}
+    if(now-t0<9000)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function winOvOld(text,again){
   ov.innerHTML=`<div class="ovq"><div class="ans">${esc(text)}</div><div class="ctl" style="justify-content:center"><button class="btn lime" data-act="again">${esc(t('again'))}</button><button class="btn ghost" data-act="close">${esc(t('close'))}</button></div></div>`;
   ov.classList.add('on');ov.querySelector('button').focus();if(S.set.announce)speakText(text,true);
   ov.onclick=e=>{const a=e.target.closest('[data-act]');if(!a)return;closeOv();if(a.dataset.act==='again')again()};
@@ -622,7 +676,7 @@ function Duo(cfg){
     const later=ms=>setTimeout(()=>{if(!D.over&&D.t[side].id===id)D.next(side)},ms);
     if(Q1.opts[i]===Q1.q.a){
       const won=cfg.right(side,i);D.draw();save();
-      if(won){D.over=true;setTimeout(()=>winOv(t('win').replace('{t}',tn(side)),()=>{cfg.reset();save();D.all()}),cfg.winDelay||1100)}
+      if(won){D.over=true;setTimeout(()=>winOv(side,()=>{cfg.reset();save();D.all()}),cfg.winDelay||1100)}
       else later(cfg.rd||800);
     }else{cfg.wrong(side,i);D.draw();save();later(cfg.wd||1500)}
   };
@@ -703,7 +757,7 @@ function fgCatchStep(side,now){
   }
   FG.catch[side]=null;f.st='gone';Ln.style.display='none';
   S.fish[side]++;save();yay();fgHud();
-  if(S.fish[side]>=S.goal.fish){FG.over=true;setTimeout(()=>winOv(t('win').replace('{t}',tn(side)),fgReset),700)}
+  if(S.fish[side]>=S.goal.fish){FG.over=true;setTimeout(()=>winOv(side,fgReset),700)}
   else setTimeout(()=>{if(!FG.over)fgSpawn(side)},350);
 }
 function fgLoop(now){
@@ -740,7 +794,7 @@ $('fg-new').onclick=fgReset;
 requestAnimationFrame(fgLoop);
 
 /* ---------- snow towers ---------- */
-const TWX=[120,410],SMX=[235,365];
+let TWX=[120,410],SMX=[235,365];
 const sman=(c,side)=>`<g transform="translate(${SMX[side]} 320)${side?' scale(-1 1)':''}"><g class="sman" id="sman${side}"><circle cx="0" cy="-26" r="26" fill="#fff" stroke="#c9d6e3" stroke-width="3"/><circle cx="0" cy="-66" r="18" fill="#fff" stroke="#c9d6e3" stroke-width="3"/><rect x="-14" y="-98" width="28" height="18" rx="3" fill="#0e100d"/><rect x="-20" y="-83" width="40" height="5" rx="2" fill="#0e100d"/><rect x="-14" y="-92" width="28" height="4" fill="${c}"/><circle cx="7" cy="-70" r="2.6" fill="#0e100d"/><circle cx="-2" cy="-70" r="2.6" fill="#0e100d"/><path d="M8 -64L24 -61L8 -58Z" fill="#ff7a1a"/><rect x="-18" y="-52" width="36" height="8" rx="4" fill="${c}"/><rect x="-14" y="-48" width="8" height="18" rx="3" fill="${c}"/><circle cx="0" cy="-30" r="2.6" fill="#0e100d"/><circle cx="0" cy="-18" r="2.6" fill="#0e100d"/><path d="M20 -40L42 -58M36 -54L44 -54" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-20 -40L-38 -30" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/></g></g>`;
 function crackPaths(side){
   let sd=side?11:5;const r=()=>(sd=sd*16807%2147483647)/2147483647;const x=TWX[side],out=[];
@@ -761,13 +815,24 @@ function towerSVG(side){
   return h;
 }
 function snowScene(){
-  let h=`<path d="M-700 236Q-350 196 0 246Q90 200 170 236T340 222T600 238Q950 200 1300 236V420H-700Z" fill="#eef4f9"/><path d="M-700 282Q-300 262 0 284Q120 262 250 280T600 270Q950 262 1300 282V420H-700Z" fill="#e4edf5"/><rect x="-700" y="318" width="2000" height="100" fill="#f7fafc"/><path d="M-700 318H1300" stroke="#dbe6ef" stroke-width="3"/>`;
-  for(let i=0;i<30;i++){const x=40+(i*97)%520,r=1.5+(i%3),d=6+(i%5)*1.6;h+=`<circle class="flake" cx="${x}" cy="60" r="${r}" fill="#c8d8e6" style="animation-duration:${d}s;animation-delay:-${(i*.9)%d}s"/>`}
+  let h=`<path d="M-1500 236Q-1100 196 -700 240Q-350 196 0 246Q90 200 170 236T340 222T600 238Q950 200 1300 236Q1700 200 2100 236V420H-1500Z" fill="#eef4f9"/><path d="M-1500 282Q-1100 262 -700 282Q-300 262 0 284Q120 262 250 280T600 270Q950 262 1300 282Q1700 262 2100 282V420H-1500Z" fill="#e4edf5"/><rect x="-1500" y="318" width="3600" height="100" fill="#f7fafc"/><path d="M-1500 318H2100" stroke="#dbe6ef" stroke-width="3"/>`;
+  const vx0=SNV.x,vw=SNV.w;for(let i=0;i<44;i++){const x=vx0+(i*137)%vw,r=1.5+(i%3),d=6+(i%5)*1.6;h+=`<circle class="flake" cx="${x}" cy="60" r="${r}" fill="#c8d8e6" style="animation-duration:${d}s;animation-delay:-${(i*.9)%d}s"/>`}
   h+=towerSVG(0)+towerSVG(1)+sman('#93bd12',0)+sman('#3d5afe',1);
   h+=`<g id="fx"></g><circle id="ball0" r="8" fill="#fff" stroke="#b9c8d8" stroke-width="3" style="display:none"/><circle id="ball1" r="8" fill="#fff" stroke="#b9c8d8" stroke-width="3" style="display:none"/>`;
   $('snowSvg').innerHTML=h;
 }
+let SNV={x:40,w:520};
+function snowLayout(){
+  const sc=$('snowSc'),W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;
+  const vh=292,vw=Math.round(Math.max(560,Math.min(1700,vh*W/H))),x0=Math.round(300-vw/2);
+  if(Math.abs(vw-SNV.w)<4&&$('tw0'))return;
+  if(SA[0]||SA[1])return;
+  SNV={x:x0,w:vw};const m=Math.max(30,vw*.05);
+  TWX=[x0+m,x0+vw-m-70];SMX=[TWX[0]+70+62,TWX[1]-62];
+  $('snowSvg').setAttribute('viewBox',`${x0} 88 ${vw} ${vh}`);snowScene();snowTowers();
+}
 snowScene();
+const roSnow=new ResizeObserver(()=>snowLayout());roSnow.observe($('snowSc'));
 function snowTowers(){
   const N=S.goal.snow;
   [0,1].forEach(tw=>{const hits=S.snow[tw^1],k=hits>=N?12:Math.round(hits/N*12);
@@ -778,9 +843,9 @@ let SA=[null,null],snowRun=false;
 function throwBall(side,hit){
   const fort=side^1,sm=$('sman'+side);
   sm.classList.remove('throw');void sm.getBBox();sm.classList.add('throw');
-  const from={x:side?323:277,y:262};
-  const to=hit?{x:TWX[fort]+12+rnd(0,46),y:168+rnd(0,120)}:{x:side?rnd(255,285):rnd(315,345),y:318};
-  SA[side]={t0:performance.now(),from,to,hit,h:hit?60:40};tone(420,.08,'triangle');
+  const from={x:side?SMX[1]-42:SMX[0]+42,y:262},dist=Math.abs(TWX[fort]+35-from.x);
+  const to=hit?{x:TWX[fort]+12+rnd(0,46),y:168+rnd(0,120)}:{x:from.x+(side?-1:1)*dist*(.35+Math.random()*.15),y:318};
+  SA[side]={t0:performance.now(),from,to,hit,h:(hit?60:40)+dist*.09,dur:Math.min(1150,520+dist*.45)};tone(420,.08,'triangle');
   if(!snowRun){snowRun=true;requestAnimationFrame(snowLoop)}
 }
 function puff(x,y,n,col){const g=$('fx');for(let i=0;i<n;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',2.5+Math.random()*4);c.setAttribute('fill',col);c.setAttribute('class','puff');g.appendChild(c);const a=Math.random()*Math.PI*2,d=16+Math.random()*24;requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-8}px)`;c.style.opacity='0'}));setTimeout(()=>c.remove(),600)}}
@@ -788,20 +853,20 @@ function snowLoop(now){
   let any=false;
   [0,1].forEach(side=>{
     const a=SA[side];if(!a)return;any=true;
-    const k=Math.min(1,(now-a.t0)/600),b=$('ball'+side);
+    const k=Math.min(1,(now-a.t0)/a.dur),b=$('ball'+side);
     b.style.display='';b.setAttribute('cx',lerp(a.from.x,a.to.x,k).toFixed(1));b.setAttribute('cy',(lerp(a.from.y,a.to.y,k)-a.h*4*k*(1-k)).toFixed(1));
     if(k>=1){b.style.display='none';SA[side]=null;
       if(a.hit){
         S.snow[side]=Math.min(S.goal.snow,S.snow[side]+1);save();
         const tw=$('tw'+(side^1));tw.classList.remove('hit');void tw.getBBox();tw.classList.add('hit');
         snowTowers();puff(a.to.x,a.to.y,8,'#fff');puff(a.to.x,a.to.y,4,'#b9c8d8');tone(200,.18,'square',.05);SNOW.cfg.render();
-        if(S.snow[side]>=S.goal.snow&&!SNOW.over){SNOW.over=true;tone(120,.6,'sawtooth',.06);setTimeout(()=>winOv(t('win').replace('{t}',tn(side)),SNOW.reset),1500)}
+        if(S.snow[side]>=S.goal.snow&&!SNOW.over){SNOW.over=true;tone(120,.6,'sawtooth',.06);setTimeout(()=>winOv(side,SNOW.reset),1600)}
       }else puff(a.to.x,a.to.y,6,'#dbe6ef');
     }
   });
   if(any)requestAnimationFrame(snowLoop);else snowRun=false;
 }
-const SNOW=Duo({key:'snow',q:['sqA','sqB'],o:['soA','soB'],p:['stA','stB'],rd:1000,
+const SNOW=Duo({key:'snow',q:['sqA','sqB'],o:['soA','soB'],p:['stA','stB'],rd:1300,
   render(){$('ssA').textContent=S.snow[0]+' / '+S.goal.snow;$('ssB').textContent=S.snow[1]+' / '+S.goal.snow},
   right(side){throwBall(side,true);return false},
   wrong(side){throwBall(side,false);nay()},
@@ -918,7 +983,7 @@ function openSet(){renderSet();setp.hidden=false;$('setClose').focus()}
 function closeSet(){setp.hidden=true;renderAll()}
 $('setBtn').onclick=openSet;$('setClose').onclick=closeSet;
 setp.onclick=e=>{if(e.target===setp)closeSet()};
-$('stabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('stabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('pane-gen').hidden=b.dataset.tab!=='gen';$('pane-snd').hidden=b.dataset.tab!=='snd'};
+$('stabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('stabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));['gen','game','snd'].forEach(k=>{$('pane-'+k).hidden=b.dataset.tab!==k})};
 setp.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.set[k]=!S.set[k];save();renderSet();if(k==='sound'&&S.set.sound)yay()});
 $('sVol').oninput=e=>{S.set.vol=+e.target.value;save()};
 $('sVol').onchange=()=>tone(660,.12,'triangle');
